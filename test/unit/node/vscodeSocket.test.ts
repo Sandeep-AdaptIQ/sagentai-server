@@ -27,10 +27,10 @@ describe("makeEditorSessionManagerServer", () => {
       throw new Error()
     })
     const server = await makeEditorSessionManagerServer(
-      `${tmpDirPath}/code-server-ipc.sock`,
+      `${tmpDirPath}/sagentai-ipc.sock`,
       new EditorSessionManager(),
     )
-    expect(logger.warn).toHaveBeenCalledWith(`Could not create socket at ${tmpDirPath}/code-server-ipc.sock`)
+    expect(logger.warn).toHaveBeenCalledWith(`Could not create socket at ${tmpDirPath}/sagentai-ipc.sock`)
     server.close()
   })
 })

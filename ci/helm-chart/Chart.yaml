@@ -1,6 +1,6 @@
 apiVersion: v2
-name: code-server
-description: A Helm chart for coder/code-server
+name: sagentai
+description: A Helm chart for SAgentAI
 
 # A chart can be either an 'application' or a 'library' chart.
 #

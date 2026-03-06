@@ -49,7 +49,7 @@ export interface UpdateSettings {
 }
 
 /**
- * Global code-server settings.
+ * Global SAgentAI settings.
  */
 export interface CoderSettings extends UpdateSettings {
   query?: ParsedQs

@@ -19,7 +19,7 @@ export const router = express.Router()
 export const wsRouter = WsRouter()
 
 /**
- * The API of VS Code's web client server.  code-server delegates requests to VS
+ * The API of the web client server. SAgentAI delegates requests here.
  * Code here.
  *
  * @see ../../../lib/vscode/src/vs/server/node/server.main.ts:72
@@ -50,7 +50,7 @@ export type VSCodeModule = {
 }
 
 /**
- * Load then create the VS Code server.
+ * Load then create the SAgentAI server.
  */
 async function loadVSCode(req: express.Request): Promise<IVSCodeServerAPI> {
   // Since server-main.js is an ES module, we have to use `import`.  However,
@@ -84,7 +84,7 @@ let vscodeServerPromise: Promise<IVSCodeServerAPI> | undefined
 let vscodeServer: IVSCodeServerAPI | undefined
 
 /**
- * Ensure the VS Code server is loaded.
+ * Ensure the SAgentAI server is loaded.
  */
 export const ensureVSCodeLoaded = async (
   req: express.Request,
@@ -172,7 +172,7 @@ router.get("/", ensureVSCodeLoaded, async (req, res, next) => {
 })
 
 router.get("/manifest.json", async (req, res) => {
-  const appName = req.args["app-name"] || "code-server"
+  const appName = req.args["app-name"] || "SAgentAI"
   res.writeHead(200, { "Content-Type": "application/manifest+json" })
 
   res.end(
@@ -185,7 +185,7 @@ router.get("/manifest.json", async (req, res) => {
           start_url: ".",
           display: "fullscreen",
           display_override: ["window-controls-overlay"],
-          description: "Run Code on a remote server.",
+          description: "SAgentAI - Your AI-powered remote code editor.",
           icons: [192, 512]
             .map((size) => [
               {

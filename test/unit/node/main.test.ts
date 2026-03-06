@@ -36,7 +36,7 @@ describe("main", () => {
   let mockServer: any
 
   beforeEach(async () => {
-    tempDir = await tmpdir("code-server-main-test")
+    tempDir = await tmpdir("sagentai-main-test")
 
     // Reset mocks
     jest.clearAllMocks()

@@ -1,0 +1,18 @@
+FROM codercom/code-server:latest
+
+USER root
+
+# Search for and replace the exact strings in the compiled code
+RUN find /usr/lib/code-server -type f \( -name "*.js" -o -name "*.json" \) -exec perl -i -pe \
+    's/Deploy code-server for your team/Deploy SAgentAI for your team/g; \
+     s/Get Started with VS Code for the Web/Get Started with SAgentAI/g; \
+     s/Setup VS Code Web/Setup SAgentAI/g; \
+     s/VS Code for the Web/SAgentAI/g; \
+     s/code-server/SAgentAI/g; \
+     s/VS Code/SAgentAI/g' {} \; 2>/dev/null || true
+
+USER 1000
+ENV USER=coder
+WORKDIR /home/coder
+
+ENTRYPOINT ["/usr/bin/entrypoint.sh", "--bind-addr", "0.0.0.0:8080", "--auth", "none", "."]

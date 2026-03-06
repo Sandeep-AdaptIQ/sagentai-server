@@ -8,8 +8,8 @@ describe("constants", () => {
 
   describe("with package.json defined", () => {
     const mockPackageJson = {
-      name: "mock-code-server",
-      description: "Run VS Code on a remote server.",
+      name: "mock-sagentai",
+      description: "SAgentAI - Your AI-powered remote code editor.",
       repository: "https://github.com/coder/code-server",
       version: "1.0.0",
       commit: "f6b2be2838f4afb217c2fd8f03eafedd8d55ef9b",
@@ -60,16 +60,15 @@ describe("constants", () => {
 
     it("should return a human-readable version string", () => {
       expect(constants.getVersionString()).toStrictEqual(
-        `${mockPackageJson.version} ${mockPackageJson.commit} with Code ${mockCodePackageJson.version}`,
+        `SAgentAI ${mockPackageJson.version} ${mockPackageJson.commit}`,
       )
     })
 
     it("should return a machine-readable version string", () => {
       expect(constants.getVersionJsonString()).toStrictEqual(
         JSON.stringify({
-          codeServer: mockPackageJson.version,
+          sagentai: mockPackageJson.version,
           commit: mockPackageJson.commit,
-          vscode: mockCodePackageJson.version,
         }),
       )
     })
@@ -98,7 +97,7 @@ describe("constants", () => {
 
   describe("with incomplete package.json", () => {
     const mockPackageJson = {
-      name: "mock-code-server",
+      name: "mock-sagentai",
     }
     const mockCodePackageJson = {
       name: "mock-vscode",
@@ -127,15 +126,14 @@ describe("constants", () => {
 
     it("should return a human-readable version string", () => {
       // this string is not super useful
-      expect(constants.getVersionString()).toStrictEqual("development development with Code development")
+      expect(constants.getVersionString()).toStrictEqual("SAgentAI development development")
     })
 
     it("should return a machine-readable version string", () => {
       expect(constants.getVersionJsonString()).toStrictEqual(
         JSON.stringify({
-          codeServer: "development",
+          sagentai: "development",
           commit: "development",
-          vscode: "development",
         }),
       )
     })

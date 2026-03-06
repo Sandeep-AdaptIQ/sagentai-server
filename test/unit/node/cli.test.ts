@@ -37,7 +37,7 @@ const defaults = {
   usingEnvHashedPassword: false,
   "extensions-dir": path.join(paths.data, "extensions"),
   "user-data-dir": paths.data,
-  "session-socket": path.join(paths.data, "code-server-ipc.sock"),
+  "session-socket": path.join(paths.data, "sagentai-ipc.sock"),
   _: [],
 }
 
@@ -582,7 +582,7 @@ describe("cli", () => {
     tmpDirPath = await tmpdir(testName)
   })
 
-  it("should use existing if inside code-server", async () => {
+  it("should use existing if inside SAgentAI", async () => {
     process.env.VSCODE_IPC_HOOK_CLI = "test"
     const args: UserProvidedArgs = {}
     expect(await shouldOpenInExistingInstance(args, "")).toStrictEqual("test")
@@ -1031,14 +1031,14 @@ describe("optionDescriptions", () => {
       "disable-update-check": {
         type: "boolean",
         description:
-          "Disable update check. Without this flag, code-server checks every 6 hours against the latest github release and \n" +
+          "Disable update check. Without this flag, SAgentAI checks every 6 hours against the latest github release and \n" +
           "then notifies you once every week that a new release is available.",
       },
     }
     expect(optionDescriptions(opts)).toStrictEqual([
       "  --cert-key             Path to certificate key when using non-generated cert.",
       "  --cert-host            Hostname to use when generating a self signed certificate.",
-      `  --disable-update-check Disable update check. Without this flag, code-server checks every 6 hours against the latest github release and
+      `  --disable-update-check Disable update check. Without this flag, SAgentAI checks every 6 hours against the latest github release and
                           then notifies you once every week that a new release is available.`,
     ])
   })
@@ -1065,12 +1065,12 @@ describe("optionDescriptions", () => {
       "install-extension": {
         type: "string[]",
         description:
-          "Install or update a VS Code extension by id or vsix. The identifier of an extension is `${publisher}.${name}`.\n" +
+          "Install or update an extension by id or vsix. The identifier of an extension is `${publisher}.${name}`.\n" +
           "To install a specific version provide `@${version}`. For example: 'vscode.csharp@1.2.3'.",
       },
     }
     expect(optionDescriptions(opts)).toStrictEqual([
-      `  --install-extension Install or update a VS Code extension by id or vsix. The identifier of an extension is \`\${publisher}.\${name}\`.
+      `  --install-extension Install or update an extension by id or vsix. The identifier of an extension is \`\${publisher}.\${name}\`.
                        To install a specific version provide \`@\${version}\`. For example: 'vscode.csharp@1.2.3'.`,
     ])
   })

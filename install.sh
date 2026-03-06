@@ -133,7 +133,7 @@ EOF
 
 echo_coder_postinstall() {
   echoh
-  echoh "Deploy code-server for your team with Coder: https://github.com/coder/coder"
+  echoh "Deploy SAgentAI for your team with Coder: https://github.com/coder/coder"
 }
 
 main() {

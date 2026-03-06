@@ -250,8 +250,8 @@ export class ParentProcess extends Process {
       maxFiles: 10,
       path: path.join(paths.data, "coder-logs"),
     }
-    this.logStdoutStream = rfs.createStream("code-server-stdout.log", opts)
-    this.logStderrStream = rfs.createStream("code-server-stderr.log", opts)
+    this.logStdoutStream = rfs.createStream("sagentai-stdout.log", opts)
+    this.logStderrStream = rfs.createStream("sagentai-stderr.log", opts)
 
     this.onDispose(() => this.disposeChild())
 

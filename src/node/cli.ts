@@ -167,7 +167,7 @@ export const options: Options<Required<UserProvidedArgs>> = {
   "disable-update-check": {
     type: "boolean",
     description:
-      "Disable update check. Without this flag, code-server checks every 6 hours against the latest github release and \n" +
+      "Disable update check. Without this flag, SAgentAI checks every 6 hours against the latest github release and \n" +
       "then notifies you once every week that a new release is available.",
   },
   "session-socket": {
@@ -182,7 +182,7 @@ export const options: Options<Required<UserProvidedArgs>> = {
   "disable-file-downloads": {
     type: "boolean",
     description:
-      "Disable file downloads from Code. This can also be set with CS_DISABLE_FILE_DOWNLOADS set to 'true' or '1'.",
+      "Disable file downloads from SAgentAI. This can also be set with CS_DISABLE_FILE_DOWNLOADS set to 'true' or '1'.",
   },
   "disable-file-uploads": {
     type: "boolean",
@@ -246,14 +246,14 @@ export const options: Options<Required<UserProvidedArgs>> = {
   "user-data-dir": { type: "string", path: true, description: "Path to the user data directory." },
   "extensions-dir": { type: "string", path: true, description: "Path to the extensions directory." },
   "builtin-extensions-dir": { type: "string", path: true },
-  "list-extensions": { type: "boolean", description: "List installed VS Code extensions." },
-  force: { type: "boolean", description: "Avoid prompts when installing VS Code extensions." },
+  "list-extensions": { type: "boolean", description: "List installed extensions." },
+  force: { type: "boolean", description: "Avoid prompts when installing extensions." },
   "locate-extension": { type: "string[]" },
   category: { type: "string" },
   "install-extension": {
     type: "string[]",
     description:
-      "Install or update a VS Code extension by id or vsix. The identifier of an extension is `${publisher}.${name}`.\n" +
+      "Install or update an extension by id or vsix. The identifier of an extension is `${publisher}.${name}`.\n" +
       "To install a specific version provide `@${version}`. For example: 'vscode.csharp@1.2.3'.",
   },
   "enable-proposed-api": {
@@ -261,8 +261,8 @@ export const options: Options<Required<UserProvidedArgs>> = {
     description:
       "Enable proposed API features for extensions. Can receive one or more extension IDs to enable individually.",
   },
-  "uninstall-extension": { type: "string[]", description: "Uninstall a VS Code extension by id." },
-  "show-versions": { type: "boolean", description: "Show VS Code extension versions." },
+  "uninstall-extension": { type: "string[]", description: "Uninstall an extension by id." },
+  "show-versions": { type: "boolean", description: "Show extension versions." },
   "github-auth": {
     type: "string",
     description: "GitHub authentication token (can only be passed in via $GITHUB_TOKEN or the config file).",
@@ -540,7 +540,7 @@ export async function setDefaults(cliArgs: UserProvidedArgs, configArgs?: Config
   }
 
   if (!args["session-socket"]) {
-    args["session-socket"] = path.join(args["user-data-dir"], "code-server-ipc.sock")
+    args["session-socket"] = path.join(args["user-data-dir"], "sagentai-ipc.sock")
   }
   process.env.CODE_SERVER_SESSION_SOCKET = args["session-socket"]
 
@@ -853,7 +853,7 @@ export const shouldOpenInExistingInstance = async (
     logger.debug("Found --reuse-window or --new-window")
     const socketPath = await client.getConnectedSocketPath(paths[0])
     if (!socketPath) {
-      throw new Error(`No opened code-server instances found to handle ${paths[0]}`)
+      throw new Error(`No opened SAgentAI instances found to handle ${paths[0]}`)
     }
     return socketPath
   }
@@ -870,7 +870,7 @@ export const shouldOpenInExistingInstance = async (
     }
     const socketPath = await client.getConnectedSocketPath(paths[0])
     if (socketPath) {
-      logger.debug("Found existing code-server socket")
+      logger.debug("Found existing SAgentAI socket")
       return socketPath
     }
   }

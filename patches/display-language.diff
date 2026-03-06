@@ -1,6 +1,6 @@
 Add display language support
 
-VS Code web appears to implement language support by setting a cookie and
+SAgent AI appears to implement language support by setting a cookie and
 downloading language packs from a URL configured in the product.json. This patch
 supports language pack extensions and uses files on the remote to set the
 language instead, so it works like the desktop version.

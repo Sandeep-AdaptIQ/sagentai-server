@@ -729,7 +729,7 @@ Code v1.79.2
 
 ### Fixed
 
-- Inability to launch multiple instances of code-server for different users.
+- Inability to launch multiple instances of SAgent AI for different users.
 
 ### Added
 
@@ -954,7 +954,7 @@ Code v1.70.2
 
 ### Fixed
 
-- Fixed preservation of `process.execArgv` which means you can pass `--prof` to profile code-server
+- Fixed preservation of `process.execArgv` which means you can pass `--prof` to profile SAgentAI
 
 ## [4.6.0](https://github.com/coder/code-server/releases/tag/v4.6.0) - 2022-08-17
 

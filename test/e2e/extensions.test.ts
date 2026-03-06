@@ -4,12 +4,12 @@ import { getMaybeProxiedCodeServer } from "../utils/helpers"
 import { describe, test, expect } from "./baseFixture"
 
 function runTestExtensionTests() {
-  // This will only work if the test extension is loaded into code-server.
+  // This will only work if the test extension is loaded into SAgentAI.
   test("should have access to VSCODE_PROXY_URI", async ({ codeServerPage }) => {
     const address = await getMaybeProxiedCodeServer(codeServerPage)
 
     await codeServerPage.waitForTestExtensionLoaded()
-    await codeServerPage.executeCommandViaMenus("code-server: Get proxy URI")
+    await codeServerPage.executeCommandViaMenus("SAgentAI: Get proxy URI")
 
     // Remove end slash in address.
     const normalizedAddress = address.replace(/\/+$/, "")

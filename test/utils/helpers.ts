@@ -30,7 +30,7 @@ export function mockLogger() {
  * starts to avoid potentially accumulating infinite test directories.
  */
 export async function clean(testName: string): Promise<void> {
-  const dir = path.join(os.tmpdir(), `code-server/tests/${testName}`)
+  const dir = path.join(os.tmpdir(), `sagentai/tests/${testName}`)
   await fs.rm(dir, { force: true, recursive: true })
 }
 
@@ -40,7 +40,7 @@ export async function clean(testName: string): Promise<void> {
  * `tmpdir` should usually be preceeded by at least one call to `clean`.
  */
 export async function tmpdir(testName: string): Promise<string> {
-  const dir = path.join(os.tmpdir(), `code-server/tests/${testName}`)
+  const dir = path.join(os.tmpdir(), `sagentai/tests/${testName}`)
   await fs.mkdir(dir, { recursive: true })
 
   return await fs.mkdtemp(path.join(dir, `${testName}-`), { encoding: "utf8" })

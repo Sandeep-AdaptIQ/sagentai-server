@@ -56,7 +56,7 @@ When done, the install script prints out instructions for running and starting
 code-server.
 
 > **Note**
-> To manage code-server for a team on your infrastructure, see: [coder/coder](https://cdr.co/coder-github)
+> To manage SAgentAI for a team on your infrastructure, see: [coder/coder](https://cdr.co/coder-github)
 
 We also have an in-depth [setup and
 configuration](https://coder.com/docs/code-server/latest/guide) guide.

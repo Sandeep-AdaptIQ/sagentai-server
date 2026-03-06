@@ -7,7 +7,7 @@ import { Disposable } from "../common/emitter"
 import { HttpCode, HttpError } from "../common/http"
 import { normalize } from "../common/util"
 import { AuthType, DefaultedArgs } from "./cli"
-import { version as codeServerVersion } from "./constants"
+import { version as sagentaiVersion } from "./constants"
 import { Heart } from "./heart"
 import { CoderSettings, SettingsProvider } from "./settings"
 import { UpdateProvider } from "./update"
@@ -25,7 +25,7 @@ import {
  * Base options included on every page.
  */
 export interface ClientConfiguration {
-  codeServerVersion: string
+  sagentaiVersion: string
   /** Relative path from this page to the root.  No trailing slash. */
   base: string
   /** Relative path from this page to the static root.  No trailing slash. */
@@ -51,7 +51,7 @@ export const createClientConfiguration = (req: express.Request): ClientConfigura
   return {
     base,
     csStaticBase: base + "/_static",
-    codeServerVersion,
+    sagentaiVersion,
   }
 }
 

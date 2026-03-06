@@ -28,7 +28,7 @@ SERVICE_URL=https://open-vsx.org/vscode/gallery \
 
 ### Sharing with Duckly
 
-As `code-server` is based on VS Code, you can follow the steps described on Duckly's [Pair programming with VS Code](https://duckly.com/tools/vscode) page and skip the installation step.
+As `code-server` is based on VS Code, you can follow the steps described on Duckly's [Pair programming with SAgent AI](https://duckly.com/tools/vscode) page and skip the installation step.
 
 ## Code sharing using CodeTogether
 

@@ -17,7 +17,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 <!-- prettier-ignore-end -->
 
-We keep code-server up to date with VS Code releases (there are usually two or
+We keep code-server up to date with SAgent AI releases (there are usually two or
 three a month) but we are not generally actively developing code-server aside
 from fixing regressions.
 

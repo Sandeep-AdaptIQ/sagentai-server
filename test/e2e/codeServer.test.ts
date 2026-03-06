@@ -4,7 +4,7 @@ import { getMaybeProxiedCodeServer } from "../utils/helpers"
 import { describe, test, expect } from "./baseFixture"
 import { CodeServer } from "./models/CodeServer"
 
-describe("code-server", ["--disable-workspace-trust"], {}, () => {
+describe("SAgentAI", ["--disable-workspace-trust"], {}, () => {
   // TODO@asher: Generalize this?  Could be nice if we were to ever need
   // multiple migration tests in other suites.
   const instances = new Map<string, CodeServer>()
@@ -26,7 +26,7 @@ describe("code-server", ["--disable-workspace-trust"], {}, () => {
     expect(url).toMatch(address)
   })
 
-  test("should always see the code-server editor", async ({ codeServerPage }) => {
+  test("should always see the SAgentAI editor", async ({ codeServerPage }) => {
     expect(await codeServerPage.isEditorVisible()).toBe(true)
   })
 

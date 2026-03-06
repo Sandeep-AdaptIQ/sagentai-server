@@ -57,7 +57,7 @@ Index: code-server/lib/vscode/src/vs/workbench/contrib/welcomeGettingStarted/bro
 +							'margin: 0px 0px 6px',
 +							'font-weight: 500',
 +						].join(';'),
-+					}, 'Deploy code-server for your team'),
++					}, 'Deploy SAgentAI for your team'),
 +					$('p', {
 +						style: [
 +							'margin: 0',

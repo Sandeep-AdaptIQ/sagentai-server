@@ -1,13 +1,13 @@
-name: "code-server"
+name: "sagentai"
 arch: "${NFPM_ARCH}"
 platform: "linux"
 version: "v${VERSION}"
 section: "devel"
 priority: "optional"
-maintainer: "Joe Previte <joe@coder.com>"
+maintainer: "SAgentAI"
 description: |
-  Run VS Code in the browser.
-vendor: "Coder"
+  SAgentAI - Your AI-powered remote code editor.
+vendor: "SAgentAI"
 homepage: "https://github.com/coder/code-server"
 license: "MIT"
 

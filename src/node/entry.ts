@@ -24,11 +24,11 @@ async function entry(): Promise<void> {
   const args = await setDefaults(cliArgs, configArgs)
 
   if (args.help) {
-    console.log("code-server", getVersionString())
+    console.log("SAgentAI", getVersionString())
     console.log("")
-    console.log(`Usage: code-server [options] [path]`)
-    console.log(`    - Opening a directory: code-server ./path/to/your/project`)
-    console.log(`    - Opening a saved workspace: code-server ./path/to/your/project.code-workspace`)
+    console.log(`Usage: sagentai [options] [path]`)
+    console.log(`    - Opening a directory: sagentai ./path/to/your/project`)
+    console.log(`    - Opening a saved workspace: sagentai ./path/to/your/project.code-workspace`)
     console.log("")
     console.log("Options")
     optionDescriptions().forEach((description) => {
@@ -47,7 +47,7 @@ async function entry(): Promise<void> {
   }
 
   if (shouldSpawnCliProcess(args)) {
-    logger.debug("Found VS Code arguments; spawning VS Code CLI")
+    logger.debug("Found extension arguments; spawning CLI")
     return runCodeCli(args)
   }
 
